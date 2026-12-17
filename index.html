@@ -1,13 +1,547 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omer Abbasi — Full Stack Engineer</title>
+<meta name="description" content="Omer Abbasi — Full Stack Engineer building secure SaaS platforms, real-time systems and distributed backends. Islamabad, Pakistan.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="preload" href="fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= PRELOADER ================= -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-svg" viewBox="0 0 200 200">
+    <circle class="loader-ring" cx="100" cy="100" r="60"/>
+    <circle class="loader-dot" cx="100" cy="100" r="9"/>
+  </svg>
+  <div class="loader-count mono"><span id="loadNum">000</span></div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav-logo mono" data-magnetic>OA<span class="blink">_</span></a>
+  <nav class="nav-links mono">
+    <a href="#about"><i>01</i>About</a>
+    <a href="#work"><i>02</i>Work</a>
+    <a href="#qvpn"><i>03</i>Q-VPN</a>
+    <a href="#projects"><i>04</i>Projects</a>
+    <a href="#stack"><i>05</i>Stack</a>
+    <a href="#contact"><i>06</i>Contact</a>
+  </nav>
+  <a href="mailto:omerabbace@gmail.com" class="nav-cta mono" data-magnetic><span class="status-dot"></span>Available</a>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <canvas class="hero-field" id="heroField" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow mono reveal-up">// Full Stack Engineer — Islamabad, PK</p>
+      <h1 class="hero-title" aria-label="Omer Abbasi">
+        <span class="line"><span class="word" data-split>Omer</span></span>
+        <span class="line"><span class="word outline" data-split>Abbasi</span></span>
+      </h1>
+      <p class="hero-sub reveal-up">
+        I build <em class="serif">secure</em> SaaS platforms, <em class="serif">real-time</em> products and the
+        <em class="serif">distributed</em> backends that keep them standing.
+      </p>
+      <div class="hero-tags mono reveal-up">
+        <span>Backend &amp; Distributed Systems</span>
+        <span>Secure SaaS</span>
+        <span>Real-Time</span>
+      </div>
+      <div class="hero-actions reveal-up">
+        <a href="#work" class="btn btn-solid" data-magnetic><span>View work</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="mailto:omerabbace@gmail.com" class="btn btn-ghost" data-magnetic><span>Get in touch</span></a>
+      </div>
+    </div>
+
+    <!-- the climbing dot: one step per milestone -->
+    <div class="hero-art" aria-hidden="true">
+      <svg id="stairs" viewBox="0 0 640 640">
+        <defs>
+          <mask id="orbitMask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640">
+            <circle id="orbitMaskC" r="64" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="410" stroke-dashoffset="410"/>
+          </mask>
+          <mask id="ringMask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640">
+            <ellipse id="ringMaskC" rx="104" ry="22" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="480" stroke-dashoffset="480"/>
+          </mask>
+        </defs>
+        <g id="stairBars" fill="none" stroke-width="1.4"></g>
+        <g id="stairLabels"></g>
+        <circle id="orbit" r="64" fill="none" stroke-width="1.2" stroke-dasharray="3 6" mask="url(#orbitMask)"/>
+        <ellipse id="ring" rx="104" ry="22" fill="none" stroke-width="1.2" mask="url(#ringMask)"/>
+        <g id="sparks"></g>
+        <circle id="pulse" r="15" fill="none" stroke-width="1.6" opacity="0"/>
+        <circle id="ball" r="14"/>
+      </svg>
+      <div class="hero-art-caption mono"><span id="stairCaption">every step compounds.</span></div>
+    </div>
+  </div>
+
+  <div class="hero-foot mono">
+    <span>Scroll</span>
+    <span class="scroll-line"><i></i></span>
+    <span class="hero-coords">33.6844° N, 73.0479° E</span>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>RabbitMQ</span><b>✦</b><span>Rust</span><b>✦</b><span>Electron</span><b>✦</b><span>AWS</span><b>✦</b><span>WebRTC</span><b>✦</b><span>Post-Quantum Crypto</span><b>✦</b>
+    <span>Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>RabbitMQ</span><b>✦</b><span>Rust</span><b>✦</b><span>Electron</span><b>✦</b><span>AWS</span><b>✦</b><span>WebRTC</span><b>✦</b><span>Post-Quantum Crypto</span><b>✦</b>
+  </div>
+  <div class="marquee-track reverse mono-row">
+    <span>Microservices</span><b>/</b><span>Multi-tenant SaaS</span><b>/</b><span>Event-driven</span><b>/</b><span>RAG</span><b>/</b><span>Passkeys</span><b>/</b><span>SSO</span><b>/</b><span>mTLS</span><b>/</b><span>Docker</span><b>/</b><span>CI/CD</span><b>/</b>
+    <span>Microservices</span><b>/</b><span>Multi-tenant SaaS</span><b>/</b><span>Event-driven</span><b>/</b><span>RAG</span><b>/</b><span>Passkeys</span><b>/</b><span>SSO</span><b>/</b><span>mTLS</span><b>/</b><span>Docker</span><b>/</b><span>CI/CD</span><b>/</b>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="about section" id="about">
+  <div class="section-head">
+    <span class="section-num mono">01</span>
+    <h2 class="section-title" data-split-lines>About</h2>
+  </div>
+
+  <p class="about-statement" id="aboutStatement">
+    Full Stack Engineer with two years of shipping scalable web platforms, real-time communication products and secure SaaS systems. I own products end to end — architecture and backend design, frontend, desktop clients, deployment and day-to-day operations. I turn complex security and infrastructure requirements into products that are reliable and easy to use.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num"><span data-count="2">0</span><sup>yrs</sup></div>
+      <div class="stat-label mono">Years in production</div>
+      <svg class="stat-spark" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 38 C40 36 70 34 100 26 S160 10 200 2"/></svg>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span data-count="3">0</span></div>
+      <div class="stat-label mono">Companies</div>
+      <svg class="stat-spark" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 38 L66 38 L66 24 L133 24 L133 6 L200 6"/></svg>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span data-count="5">0</span></div>
+      <div class="stat-label mono">Products shipped</div>
+      <svg class="stat-spark" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 36 C30 34 50 30 80 30 S130 20 150 14 S185 4 200 3"/></svg>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span data-count="4">0</span></div>
+      <div class="stat-label mono">Languages</div>
+      <svg class="stat-spark" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 30 L50 30 L50 20 L100 20 L100 12 L150 12 L150 4 L200 4"/></svg>
+    </div>
+  </div>
+
+  <div class="about-split">
+  <div class="terminal" id="terminal" aria-label="Terminal animation">
+    <div class="term-bar"><i></i><i></i><i></i><span class="mono">omer@islamabad: ~</span></div>
+    <pre class="term-body mono" id="termBody"></pre>
+  </div>
+  <div class="competencies">
+    <p class="mono comp-label">Core competencies</p>
+    <ul class="comp-list">
+      <li>System Design &amp; Architecture</li>
+      <li>Microservices &amp; Event-Driven</li>
+      <li>Real-Time Messaging &amp; Video</li>
+      <li>API Design</li>
+      <li>Multi-Tenant SaaS</li>
+      <li>Application &amp; Network Security</li>
+      <li>Cloud &amp; DevOps</li>
+      <li>AI / RAG Applications</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="work section" id="work">
+  <div class="section-head">
+    <span class="section-num mono">02</span>
+    <h2 class="section-title" data-split-lines>Experience</h2>
+  </div>
+
+  <div class="timeline">
+    <svg class="timeline-line" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="100%"/></svg>
+
+    <!-- Quantumronics -->
+    <article class="job">
+      <div class="job-meta">
+        <span class="job-dot"></span>
+        <p class="mono job-date">Feb 2026 — Present</p>
+        <p class="mono job-place">Islamabad, PK</p>
+      </div>
+      <div class="job-body">
+        <h3 class="job-company">Quantumronics</h3>
+        <p class="job-role">Full Stack Engineer</p>
+
+        <div class="product">
+          <div class="product-head">
+            <span class="mono product-tag">Product / 01</span>
+            <h4>Q-Collab</h4>
+          </div>
+          <ul class="bullets">
+            <li>Built core collaboration — workspaces, channels, direct and group messaging.</li>
+            <li>Delivered integrated audio and video calling: chat to live call without leaving the workspace.</li>
+            <li>Designed an event-driven microservices architecture on RabbitMQ that keeps real-time messaging fast, reliable and independently scalable.</li>
+          </ul>
+
+          <!-- event-flow diagram -->
+          <div class="flow" aria-label="Q-Collab event-driven architecture diagram">
+            <svg viewBox="0 0 900 300" class="flow-svg">
+              <g class="flow-wires">
+                <path id="w1" d="M150 150 H300"/>
+                <path id="w2" d="M420 150 H520"/>
+                <path id="w3" d="M600 150 C640 150 640 50 700 50"/>
+                <path id="w4" d="M600 150 C650 150 650 117 700 117"/>
+                <path id="w5" d="M600 150 C650 150 650 183 700 183"/>
+                <path id="w6" d="M600 150 C640 150 640 250 700 250"/>
+              </g>
+              <g class="flow-packets">
+                <path d="M150 150 H300"/>
+                <path d="M420 150 H520"/>
+                <path d="M600 150 C640 150 640 50 700 50"/>
+                <path d="M600 150 C650 150 650 117 700 117"/>
+                <path d="M600 150 C650 150 650 183 700 183"/>
+                <path d="M600 150 C640 150 640 250 700 250"/>
+              </g>
+              <g class="flow-nodes">
+                <g class="fnode"><rect x="20" y="120" width="130" height="60" rx="8"/><text x="85" y="147">Clients</text><text class="s" x="85" y="165">web · desktop</text></g>
+                <g class="fnode"><rect x="300" y="120" width="120" height="60" rx="8"/><text x="360" y="147">Gateway</text><text class="s" x="360" y="165">WebSockets</text></g>
+                <g class="fnode hub"><circle cx="560" cy="150" r="40"/><text x="560" y="146">Rabbit</text><text x="560" y="162">MQ</text></g>
+                <g class="fnode"><rect x="700" y="28" width="180" height="44" rx="8"/><text x="790" y="55">Messaging</text></g>
+                <g class="fnode"><rect x="700" y="95" width="180" height="44" rx="8"/><text x="790" y="122">Calls · WebRTC</text></g>
+                <g class="fnode"><rect x="700" y="161" width="180" height="44" rx="8"/><text x="790" y="188">Presence</text></g>
+                <g class="fnode"><rect x="700" y="228" width="180" height="44" rx="8"/><text x="790" y="255">Notifications</text></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-head">
+            <span class="mono product-tag">Product / 02</span>
+            <h4>Q-VPN <a href="#qvpn" class="mono product-link">see breakdown ↓</a></h4>
+          </div>
+          <ul class="bullets">
+            <li>Led a hosted VPN SaaS from first architecture to production — backend, admin portal, desktop client and deployment.</li>
+            <li>Secure data isolation between customer organisations and subscription licensing with per-plan device and session limits.</li>
+            <li>Future-proofed every connection against quantum-computing threats with post-quantum encryption standards.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Aiztek -->
+    <article class="job">
+      <div class="job-meta">
+        <span class="job-dot"></span>
+        <p class="mono job-date">Jul 2025 — Feb 2026</p>
+        <p class="mono job-place">Islamabad, PK</p>
+      </div>
+      <div class="job-body">
+        <h3 class="job-company">Aiztek Technology</h3>
+        <p class="job-role">Full Stack Developer</p>
+        <ul class="bullets">
+          <li>Architected <strong>comSuite</strong>, a modular enterprise platform on microservices (PostgreSQL, Express, React, Node.js) with independently deployable, scalable services.</li>
+          <li>Improved responsiveness and reliability with asynchronous messaging and caching (RabbitMQ, Redis).</li>
+          <li>Standardised builds and releases with Docker and CI/CD — consistent environments from dev to prod.</li>
+          <li>Designed an AI assistant that answers questions from company documents via semantic search (RAG with Pinecone and Flask).</li>
+          <li>Deployed and ran production services on AWS (EC2, S3, RDS) and Vercel with a focus on high availability.</li>
+        </ul>
+        <div class="chips mono"><span>Microservices</span><span>RabbitMQ</span><span>Redis</span><span>Docker</span><span>RAG</span><span>Pinecone</span><span>AWS</span></div>
+      </div>
+    </article>
+
+    <!-- Sterling -->
+    <article class="job">
+      <div class="job-meta">
+        <span class="job-dot"></span>
+        <p class="mono job-date">Feb 2025 — Jul 2025</p>
+        <p class="mono job-place">Islamabad, PK</p>
+      </div>
+      <div class="job-body">
+        <h3 class="job-company">Sterling Tech</h3>
+        <p class="job-role">Full Stack Developer</p>
+        <ul class="bullets">
+          <li>Built a finance module that consolidates DoorDash, Stripe and Uber Eats transactions into one view for more accurate restaurant reporting.</li>
+          <li>Integrated the DoorDash API for real-time order synchronisation in a restaurant management platform (MEAN stack).</li>
+          <li>Developed NestJS backend services for an HR system — attendance tracking and audit-ready reporting dashboards.</li>
+        </ul>
+        <div class="chips mono"><span>NestJS</span><span>MEAN</span><span>DoorDash API</span><span>Stripe</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= Q-VPN BREAKDOWN ================= -->
+<section class="breakdown" id="qvpn">
+  <div class="breakdown-pin">
+    <div class="breakdown-head">
+      <span class="section-num mono">03</span>
+      <p class="mono breakdown-kicker"><b>Q-VPN</b> / every layer, labelled</p>
+      <h2 class="breakdown-title">A post-quantum VPN,<br><span class="serif">taken apart.</span></h2>
+    </div>
+
+    <div class="stack" id="stack3d">
+      <div class="beam" id="beam"><i></i></div>
+      <div class="layer" data-i="0">
+        <div class="plate"><span class="plate-grid"></span></div>
+        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">01</p><p class="tag-t">Desktop client</p><p class="mono tag-s">Electron · cross-platform</p></div></div>
+      </div>
+      <div class="layer" data-i="1">
+        <div class="plate"><span class="plate-grid"></span></div>
+        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">02</p><p class="tag-t">Windows service</p><p class="mono tag-s">Rust · hardware-backed keys</p></div></div>
+      </div>
+      <div class="layer" data-i="2">
+        <div class="plate"><span class="plate-grid"></span></div>
+        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">03</p><p class="tag-t">Identity</p><p class="mono tag-s">Passkeys · MFA · SSO / AD</p></div></div>
+      </div>
+      <div class="layer accent" data-i="3">
+        <div class="plate"><span class="plate-grid"></span></div>
+        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">04</p><p class="tag-t">Encrypted tunnel</p><p class="mono tag-s">IPsec / IKEv2 · post-quantum</p></div></div>
+      </div>
+      <div class="layer" data-i="4">
+        <div class="plate"><span class="plate-grid"></span></div>
+        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">05</p><p class="tag-t">Multi-tenant core</p><p class="mono tag-s">org isolation · licensing</p></div></div>
+      </div>
+      <div class="layer" data-i="5">
+        <div class="plate"><span class="plate-grid"></span></div>
+        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">06</p><p class="tag-t">Admin portal</p><p class="mono tag-s">geo / IP blocks · audit · alerts</p></div></div>
+      </div>
+      <div class="layer" data-i="6">
+        <div class="plate"><span class="plate-grid"></span></div>
+        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">07</p><p class="tag-t">Delivery</p><p class="mono tag-s">auto-deploy · certs · air-gapped</p></div></div>
+      </div>
+    </div>
+
+    <div class="breakdown-notes">
+      <p class="note" data-note="0">Passwordless sign-in with Face ID / fingerprint, mandatory 2FA and single sign-on with Active Directory and corporate identity providers.</p>
+      <p class="note" data-note="1">Per-plan device and session limits make the product ready to sell to multiple client organisations — each one isolated.</p>
+      <p class="note" data-note="2">Automated deployment, upgrades and certificate renewal — plus an offline installer for high-security, air-gapped sites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS (horizontal scroll) ================= -->
+<section class="projects" id="projects">
+  <div class="projects-pin">
+    <div class="projects-head">
+      <div class="section-head">
+        <span class="section-num mono">04</span>
+        <h2 class="section-title" data-split-lines>Projects</h2>
+      </div>
+      <div class="projects-meta">
+        <p class="mono">From <a href="https://github.com/omerabbace" target="_blank" rel="noopener" class="gh-link">github.com/omerabbace ↗</a></p>
+        <p class="mono projects-count"><span id="projIdx">01</span> / 05</p>
+      </div>
+    </div>
+
+    <div class="projects-track" id="projTrack">
+
+      <!-- 01 Communicare -->
+      <a class="pcard" href="https://github.com/omerabbace/communicare" target="_blank" rel="noopener" data-tilt>
+        <div class="pvis vis-map">
+          <svg viewBox="0 0 400 240" aria-hidden="true">
+            <g class="streets">
+              <path d="M0 60 H400 M0 140 H400 M0 205 H400 M70 0 V240 M170 0 V240 M260 0 V240 M340 0 V240"/>
+              <path class="major" d="M0 100 C120 90 220 180 400 160"/>
+            </g>
+            <path id="mapRoute" class="route" d="M50 200 C90 200 90 140 170 140 S230 60 260 60 S330 70 345 40"/>
+            <circle class="pin-from" cx="50" cy="200" r="6"/>
+            <g class="pin-to"><circle cx="345" cy="40" r="16" class="halo"/><circle cx="345" cy="40" r="7"/></g>
+            <circle class="runner" r="5"/>
+          </svg>
+          <span class="vis-chip mono" id="matchChip">✓ volunteer matched · 1.2 km</span>
+        </div>
+        <div class="pbody">
+          <div class="ptop mono"><span>01 · Mobile + Admin</span><span class="parrow">↗</span></div>
+          <h3>Communicare</h3>
+          <p class="pkicker serif">Help, matched to the people nearby.</p>
+          <p class="pdesc">Connects people needing financial aid, food, shelter or healthcare with nearby volunteers. Community issue reporting, charity tracking, real-time chat and Stripe payments — React Native app plus a React admin panel.</p>
+          <div class="chips mono"><span>React Native</span><span>React</span><span>Node.js</span><span>MongoDB</span><span>Firebase</span><span>Stripe</span><span>OpenStreetMap</span></div>
+        </div>
+      </a>
+
+      <!-- 02 Imaginarium -->
+      <a class="pcard" href="https://github.com/omerabbace/Imaginarium" target="_blank" rel="noopener" data-tilt>
+        <div class="pvis vis-chat">
+          <div class="chars">
+            <span class="char-av" style="--h:80">A</span>
+            <span class="char-av" style="--h:200">K</span>
+            <span class="char-av" style="--h:320">Z</span>
+          </div>
+          <div class="chat" id="chatBox">
+            <div class="bubble me">who are you, really?</div>
+            <div class="bubble ai">A cartographer of forgotten dreams. Shall I draw yours?</div>
+            <div class="bubble me">…go on.</div>
+            <div class="bubble ai typing"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="ptop mono"><span>02 · AI web app</span><span class="parrow">↗</span></div>
+          <h3>Imaginarium</h3>
+          <p class="pkicker serif">An AI character workshop.</p>
+          <p class="pdesc">Design characters with personalities and backstories, then talk to them. Gemini-powered conversations, Firebase authentication and full character management on a React + Express + MongoDB stack.</p>
+          <div class="chips mono"><span>React</span><span>Express</span><span>MongoDB</span><span>Gemini API</span><span>Firebase Auth</span></div>
+        </div>
+      </a>
+
+      <!-- 03 Link shortener -->
+      <a class="pcard" href="https://github.com/omerabbace/Link-shortner" target="_blank" rel="noopener" data-tilt>
+        <div class="pvis vis-link">
+          <div class="url-long mono" id="urlLong">https://www.example.com/articles/2025/how-distributed-systems-fail?ref=newsletter&amp;id=88412</div>
+          <div class="url-arrow"><svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+          <div class="url-short" id="urlShort"><span class="mono">sho.rt/</span><b class="mono" id="urlCode">x7Kq2</b></div>
+          <div class="url-stats mono"><span>clicks</span><b id="urlClicks">0</b></div>
+        </div>
+        <div class="pbody">
+          <div class="ptop mono"><span>03 · MERN</span><span class="parrow">↗</span></div>
+          <h3>Link Shortener</h3>
+          <p class="pkicker serif">Long links in, short links out.</p>
+          <p class="pdesc">Shortens any valid URL into a shareable link, with custom aliases, click analytics and link management. Validated input and unique IDs on an Express + MongoDB backend with a React frontend.</p>
+          <div class="chips mono"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></div>
+        </div>
+      </a>
+
+      <!-- 04 RetroGame Auctions -->
+      <a class="pcard" href="https://github.com/omerabbace/GameAuction" target="_blank" rel="noopener" data-tilt>
+        <div class="pvis vis-auction">
+          <div class="cart">
+            <div class="cart-label"><span class="mono">PS2</span><b>RETRO<br>RACER</b></div>
+          </div>
+          <div class="bids">
+            <p class="mono bids-head"><span>Current bid</span><span id="bidTimer">00:30</span></p>
+            <p class="bid-now">$<span id="bidNow">42</span></p>
+            <ul class="bid-list mono" id="bidList"></ul>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="ptop mono"><span>04 · Marketplace</span><span class="parrow">↗</span></div>
+          <h3>RetroGame Auctions</h3>
+          <p class="pkicker serif">Bid on PS1, PS2 and Wii classics.</p>
+          <p class="pdesc">An auction platform for physical retro games: start auctions, place bids and connect with the best bidder. Admin approval keeps listings authentic. JWT auth, bcrypt, image uploads and structured logging.</p>
+          <div class="chips mono"><span>Node.js</span><span>Express</span><span>MySQL</span><span>JWT</span><span>Multer</span><span>Vanilla JS</span></div>
+        </div>
+      </a>
+
+      <!-- 05 Gym management -->
+      <a class="pcard" href="https://github.com/omerabbace/Gym-management" target="_blank" rel="noopener" data-tilt>
+        <div class="pvis vis-gym">
+          <svg viewBox="0 0 400 240" aria-hidden="true">
+            <g class="gym-grid"><path d="M30 60 H380 M30 110 H380 M30 160 H380 M30 210 H380"/></g>
+            <g id="gymBars"></g>
+            <path id="ecg" class="ecg" d="M0 90 H90 L105 90 L115 60 L128 125 L140 40 L152 105 L162 90 H250 L265 90 L275 62 L288 122 L300 44 L312 104 L322 90 H400"/>
+          </svg>
+          <div class="gym-kpi mono"><span>Members active</span><b id="gymKpi">0</b></div>
+        </div>
+        <div class="pbody">
+          <div class="ptop mono"><span>05 · Web system</span><span class="parrow">↗</span></div>
+          <h3>Gym Management</h3>
+          <p class="pkicker serif">Members, trainers and fees in one place.</p>
+          <p class="pdesc">Lets gym owners manage members, memberships, trainer assignments, diet plans and fee payments, with separate admin and trainee portals. Built as an object-oriented software engineering project.</p>
+          <div class="chips mono"><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>JavaScript</span></div>
+        </div>
+      </a>
+
+      <!-- end card -->
+      <a class="pcard pcard-end" href="https://github.com/omerabbace" target="_blank" rel="noopener">
+        <div class="end-inner">
+          <svg class="end-badge" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="endCircle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+            <text><textPath href="#endCircle">more on github • more on github • more on github • </textPath></text>
+          </svg>
+          <span class="end-arrow">↗</span>
+        </div>
+        <p class="mono">See every repository</p>
+      </a>
+    </div>
+
+    <div class="projects-progress"><i id="projBar"></i></div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="edu section" id="education">
+  <div class="cards">
+    <div class="card card-edu" data-tilt>
+      <div class="card-top mono"><span>Education · 2021 — 2025</span></div>
+      <h3>B.Sc. Software Engineering</h3>
+      <p class="card-kicker serif">COMSATS University Islamabad</p>
+    </div>
+    <div class="card card-edu" data-tilt>
+      <div class="card-top mono"><span>Certification · 2022</span></div>
+      <h3>Full Stack Web Development</h3>
+      <p class="card-kicker serif">MDF</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="stack-section section" id="stack">
+  <div class="section-head">
+    <span class="section-num mono">05</span>
+    <h2 class="section-title" data-split-lines>Toolbox</h2>
+  </div>
+
+  <div class="skills">
+    <div class="skill-row"><p class="mono skill-cat">Languages</p><div class="skill-items"><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>Rust</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Frontend &amp; Desktop</p><div class="skill-items"><span>React</span><span>Angular</span><span>React Native</span><span>Redux</span><span>TanStack Query</span><span>Electron</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Backend</p><div class="skill-items"><span>Node.js</span><span>Express</span><span>NestJS</span><span>Flask</span><span>Grails</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Databases</p><div class="skill-items"><span>PostgreSQL</span><span>MongoDB</span><span>MySQL</span><span>Redis</span><span>Pinecone</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Cloud &amp; DevOps</p><div class="skill-items"><span>AWS EC2 · S3 · RDS</span><span>Docker</span><span>CI/CD</span><span>GitLab</span><span>Linux</span><span>nginx</span><span>Vercel</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Real-Time</p><div class="skill-items"><span>RabbitMQ</span><span>WebSockets</span><span>WebRTC</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Security</p><div class="skill-items"><span>IPsec / IKEv2</span><span>Post-quantum crypto</span><span>Passkeys / WebAuthn</span><span>MFA</span><span>SSO / LDAP</span><span>mTLS</span><span>Firewalling</span></div></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <p class="mono contact-kicker">06 / Contact</p>
+  <h2 class="contact-title">
+    <span class="line"><span class="word" data-split>Let's build</span></span>
+    <span class="line"><span class="word serif-italic" data-split>something secure.</span></span>
+  </h2>
+  <a class="contact-badge" href="mailto:omerabbace@gmail.com" aria-label="Email Omer" data-magnetic>
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="badgeCircle" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
+      <text><textPath href="#badgeCircle">open to new roles ✦ open to new roles ✦ open to new roles ✦ </textPath></text>
+    </svg>
+    <span>✉</span>
+  </a>
+  <a class="contact-mail" href="mailto:omerabbace@gmail.com" data-magnetic>
+    <span>omerabbace@gmail.com</span>
+    <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
+  </a>
+  <div class="contact-links mono">
+    <a href="https://linkedin.com/in/omerabbace" target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
+    <a href="https://github.com/omerabbace" target="_blank" rel="noopener" data-magnetic>GitHub ↗</a>
+    <a href="tel:+923195512112" data-magnetic>+92 319 5512112</a>
+  </div>
+  <div class="giant" aria-hidden="true"><span class="giant-base">OMER ABBASI</span><span class="giant-fill" id="giantFill">OMER ABBASI</span></div>
+  <footer class="footer mono">
+    <span>© <span id="year">2026</span> Omer Abbasi</span>
+    <span>Islamabad, Pakistan · <span id="clock">--:--</span> PKT</span>
+    <a href="#top" data-magnetic>Back to top ↑</a>
+  </footer>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
 </html>
