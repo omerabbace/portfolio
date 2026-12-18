@@ -60,7 +60,7 @@
 
   // ---------- hero stairs (the /minimalistic-graphics motif, one step per milestone) ----------
   const steps = [
-    { y: '2021', t: 'B.Sc.' },
+    { y: '2021', t: 'BS' },
     { y: '2022', t: 'MDF' },
     { y: '2024', t: 'Communicare' },
     { y: '2025', t: 'Sterling' },
