@@ -476,7 +476,7 @@
       ['cmd', 'cat focus.txt'],
       ['out', 'backend & distributed systems\nsecure saas · real-time products'],
       ['cmd', 'ls ~/shipped'],
-      ['k', 'q-collab  q-vpn  comsuite  rag-assistant  communicare'],
+      ['k', 'q-collab  q-vpn  rag-assistant  communicare'],
       ['cmd', 'echo $STACK'],
       ['out', 'node · typescript · react · postgres · rabbitmq · rust'],
       ['cmd', 'echo $LOCATION'],
