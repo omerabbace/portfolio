@@ -113,8 +113,8 @@
 <!-- ================= MARQUEE ================= -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>Rust</span><b>✦</b><span>C++</span><b>✦</b><span>Electron</span><b>✦</b><span>LiveKit</span><b>✦</b><span>AWS</span><b>✦</b><span>Post-Quantum Crypto</span><b>✦</b>
-    <span>Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>Rust</span><b>✦</b><span>C++</span><b>✦</b><span>Electron</span><b>✦</b><span>LiveKit</span><b>✦</b><span>AWS</span><b>✦</b><span>Post-Quantum Crypto</span><b>✦</b>
+    <span>Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>Rust</span><b>✦</b><span>C++</span><b>✦</b><span>Electron</span><b>✦</b><span>WebRTC</span><b>✦</b><span>AWS</span><b>✦</b><span>Post-Quantum Crypto</span><b>✦</b>
+    <span>Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>Rust</span><b>✦</b><span>C++</span><b>✦</b><span>Electron</span><b>✦</b><span>WebRTC</span><b>✦</b><span>AWS</span><b>✦</b><span>Post-Quantum Crypto</span><b>✦</b>
   </div>
   <div class="marquee-track reverse mono-row">
     <span>Microservices</span><b>/</b><span>Multi-tenant SaaS</span><b>/</b><span>PKI</span><b>/</b><span>ML-KEM</span><b>/</b><span>Zero Trust</span><b>/</b><span>SSO</span><b>/</b><span>Passkeys</span><b>/</b><span>mTLS</span><b>/</b><span>RAG</span><b>/</b><span>CI/CD</span><b>/</b>
@@ -212,11 +212,11 @@
             <li>Built the IKEv2/IPsec engine in Rust with hybrid ECDH + ML-KEM-1024 key exchange (NIST FIPS 203), plus a Rust/C++ Windows client with TPM-backed keys.</li>
             <li>Passed 24-hour soak tests with 1,200+ rekeys and zero reconnects, and about 4 billion fuzzing runs without a crash.</li>
             <li>Built per-customer certificate authorities with device enrolment, renewal, CRL revocation and hardware attestation, plus posture checks on disk encryption, firewall and antivirus.</li>
-            <li>Integrated WSO2 single sign-on (OpenID Connect), SCIM 2.0 and Active Directory (LDAPS) sync, RADIUS, passkeys (WebAuthn / FIDO2), TOTP and mutual TLS for administrators.</li>
+            <li>Integrated enterprise single sign-on (OpenID Connect), SCIM 2.0 and Active Directory (LDAPS) sync, RADIUS, passkeys (WebAuthn / FIDO2), TOTP and mutual TLS for administrators.</li>
             <li>Delivered Zero Trust access (roles, MAC, IP and country rules), SIEM export (CEF, LEEF, JSON) and a SOAR API that ends sessions, blocks IP addresses and quarantines devices.</li>
-            <li>Shipped site-to-site tunnels, nftables firewalling and TLS 1.3 hardening, automated deployment and certificate renewal, and an offline installer for air-gapped sites.</li>
+            <li>Shipped site-to-site tunnels, firewalling and TLS 1.3 hardening, automated deployment and certificate renewal, and an offline installer for air-gapped sites.</li>
           </ul>
-          <div class="chips mono"><span>Rust</span><span>C++</span><span>IKEv2 / IPsec</span><span>ML-KEM</span><span>PKI</span><span>WSO2 SSO</span><span>SCIM</span><span>Electron</span><span>PostgreSQL</span></div>
+          <div class="chips mono"><span>Rust</span><span>C++</span><span>IKEv2 / IPsec</span><span>ML-KEM</span><span>PKI</span><span>SSO / OIDC</span><span>SCIM</span><span>Electron</span><span>PostgreSQL</span></div>
         </div>
 
         <div class="product">
@@ -227,10 +227,10 @@
           <p class="mono product-sub">Team messaging and video conferencing platform</p>
           <ul class="bullets">
             <li>Built the React and TypeScript client for workspaces, channels, threads, and direct and group messaging, with real-time updates over Socket.IO, reactions, pinned messages, global search and file sharing with previews.</li>
-            <li>Delivered one-to-one and group calls with screen sharing, in-call chat and host controls, and moved calling from mediasoup to LiveKit (WebRTC). Load-tested with 500 simulated participants and 30 video streams on a 12 vCPU, 16 GB server.</li>
-            <li>Built server-side meeting recording with LiveKit Egress, with selectable layouts and MP4 files stored in MinIO (S3-compatible).</li>
+            <li>Delivered one-to-one and group calls with screen sharing, in-call chat and host controls, and migrated calling to a new WebRTC media server. Load-tested with 500 simulated participants and 30 video streams on a 12 vCPU, 16 GB server.</li>
+            <li>Built server-side meeting recording with selectable layouts, with MP4 files kept in S3-compatible object storage.</li>
             <li>Built workspace licensing for members, channels, storage, call length and recording, tracked through RabbitMQ events and Redis caching.</li>
-            <li>Developed the analytics service on TimescaleDB, with Prometheus metrics and Grafana dashboards across the microservices.</li>
+            <li>Developed the analytics service on a time-series database, with metrics and monitoring dashboards across the microservices.</li>
           </ul>
 
           <!-- event-flow diagram -->
@@ -257,7 +257,7 @@
                 <g class="fnode"><rect x="300" y="120" width="120" height="60" rx="8"/><text x="360" y="147">Gateway</text><text class="s" x="360" y="165">Socket.IO</text></g>
                 <g class="fnode hub"><circle cx="560" cy="150" r="40"/><text x="560" y="146">Rabbit</text><text x="560" y="162">MQ</text></g>
                 <g class="fnode"><rect x="700" y="28" width="180" height="44" rx="8"/><text x="790" y="55">Messaging</text></g>
-                <g class="fnode"><rect x="700" y="95" width="180" height="44" rx="8"/><text x="790" y="122">Calls · LiveKit</text></g>
+                <g class="fnode"><rect x="700" y="95" width="180" height="44" rx="8"/><text x="790" y="122">Calls · WebRTC</text></g>
                 <g class="fnode"><rect x="700" y="161" width="180" height="44" rx="8"/><text x="790" y="188">Recording</text></g>
                 <g class="fnode"><rect x="700" y="228" width="180" height="44" rx="8"/><text x="790" y="255">Licensing</text></g>
               </g>
@@ -287,7 +287,7 @@
             <li>Built a platform that fetches tender opportunities from US markets and brings them together in one place.</li>
             <li>Developed pipelines that track each opportunity through its stages and convert it into a lead.</li>
             <li>Delivered the bid workflow for preparing RFP proposals and quotations from a selected opportunity.</li>
-            <li>Created a real-time collaborative proposal editor with Yjs (CRDT), so several people can work on the same proposal at once.</li>
+            <li>Created a real-time collaborative proposal editor built on CRDTs, so several people can work on the same proposal at once.</li>
           </ul>
         </div>
         <div class="product">
@@ -301,7 +301,7 @@
             <li>Deployed and managed production services on AWS (EC2, S3, RDS) and Vercel with a focus on high availability.</li>
           </ul>
         </div>
-        <div class="chips mono"><span>Yjs · CRDT</span><span>React</span><span>Node.js</span><span>Docker</span><span>CI/CD</span><span>RAG</span><span>Pinecone</span><span>AWS</span></div>
+        <div class="chips mono"><span>CRDT</span><span>React</span><span>Node.js</span><span>Docker</span><span>CI/CD</span><span>RAG</span><span>Pinecone</span><span>AWS</span></div>
       </div>
     </article>
 
@@ -347,7 +347,7 @@
       </div>
       <div class="layer" data-i="2">
         <div class="plate"><span class="plate-grid"></span></div>
-        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">03</p><p class="tag-t">Identity</p><p class="mono tag-s">WSO2 SSO · SCIM · AD · passkeys</p></div></div>
+        <div class="tag"><span class="tag-line"></span><div><p class="mono tag-n">03</p><p class="tag-t">Identity</p><p class="mono tag-s">SSO · SCIM · AD · passkeys</p></div></div>
       </div>
       <div class="layer accent" data-i="3">
         <div class="plate"><span class="plate-grid"></span></div>
@@ -370,7 +370,7 @@
     <div class="breakdown-notes">
       <p class="note" data-note="0">Hybrid ECDH + ML-KEM-1024 key exchange (NIST FIPS 203): 24-hour soak tests with 1,200+ rekeys and zero reconnects.</p>
       <p class="note" data-note="1">Per-customer certificate authorities and hardware attestation, with single sign-on, SCIM and Active Directory sync, passkeys and TOTP.</p>
-      <p class="note" data-note="2">Site-to-site tunnels, nftables and TLS 1.3 hardening — plus an offline installer for high-security, air-gapped sites.</p>
+      <p class="note" data-note="2">Site-to-site tunnels, firewalling and TLS 1.3 hardening — plus an offline installer for high-security, air-gapped sites.</p>
     </div>
   </div>
 </section>
@@ -541,13 +541,13 @@
     <div class="skill-row"><p class="mono skill-cat">Languages</p><div class="skill-items"><span>TypeScript</span><span>JavaScript</span><span>Rust</span><span>C++</span><span>SQL</span></div></div>
     <div class="skill-row"><p class="mono skill-cat">Frontend &amp; Desktop</p><div class="skill-items"><span>React</span><span>Angular</span><span>Redux</span><span>TanStack Query</span><span>Electron</span></div></div>
     <div class="skill-row"><p class="mono skill-cat">Backend</p><div class="skill-items"><span>Node.js</span><span>Express</span><span>NestJS</span><span>Flask</span><span>REST APIs</span><span>OpenAPI</span></div></div>
-    <div class="skill-row"><p class="mono skill-cat">Databases</p><div class="skill-items"><span>PostgreSQL (RLS)</span><span>TimescaleDB</span><span>MongoDB</span><span>MySQL</span><span>Redis</span><span>Pinecone</span></div></div>
-    <div class="skill-row"><p class="mono skill-cat">VPN &amp; Networking</p><div class="skill-items"><span>IPsec / IKEv2</span><span>SSTP</span><span>EAP-TLS</span><span>RADIUS</span><span>Site-to-site VPN</span><span>NAT traversal</span><span>nftables</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Databases</p><div class="skill-items"><span>PostgreSQL (RLS)</span><span>Time-series DB</span><span>MongoDB</span><span>MySQL</span><span>Redis</span><span>Pinecone</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">VPN &amp; Networking</p><div class="skill-items"><span>IPsec / IKEv2</span><span>SSTP</span><span>EAP-TLS</span><span>RADIUS</span><span>Site-to-site VPN</span><span>NAT traversal</span><span>Firewalling</span></div></div>
     <div class="skill-row"><p class="mono skill-cat">Cryptography &amp; PKI</p><div class="skill-items"><span>X.509</span><span>Certificate authorities</span><span>CSR / CRL</span><span>TLS 1.3</span><span>mTLS</span><span>ML-KEM</span><span>AES-GCM</span><span>TPM 2.0</span></div></div>
-    <div class="skill-row"><p class="mono skill-cat">Identity &amp; Access</p><div class="skill-items"><span>SSO</span><span>OpenID Connect</span><span>SCIM 2.0</span><span>LDAP / AD</span><span>WSO2</span><span>Passkeys</span><span>TOTP MFA</span><span>RBAC</span><span>JWT</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Identity &amp; Access</p><div class="skill-items"><span>SSO</span><span>OpenID Connect</span><span>SCIM 2.0</span><span>LDAP / AD</span><span>Passkeys</span><span>TOTP MFA</span><span>RBAC</span><span>JWT</span></div></div>
     <div class="skill-row"><p class="mono skill-cat">Security Ops</p><div class="skill-items"><span>SIEM (CEF, LEEF, syslog)</span><span>SOAR</span><span>Audit logging</span><span>Device posture</span><span>Zero Trust</span></div></div>
-    <div class="skill-row"><p class="mono skill-cat">Cloud &amp; DevOps</p><div class="skill-items"><span>AWS EC2 · S3 · RDS</span><span>Docker</span><span>CI/CD</span><span>GitLab</span><span>Linux</span><span>nginx</span><span>MinIO</span><span>Vercel</span><span>Prometheus</span><span>Grafana</span></div></div>
-    <div class="skill-row"><p class="mono skill-cat">Real-Time</p><div class="skill-items"><span>RabbitMQ</span><span>WebSockets</span><span>Socket.IO</span><span>WebRTC</span><span>LiveKit</span><span>LiveKit Egress</span><span>mediasoup</span><span>Yjs (CRDT)</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Cloud &amp; DevOps</p><div class="skill-items"><span>AWS EC2 · S3 · RDS</span><span>Docker</span><span>CI/CD</span><span>GitLab</span><span>Linux</span><span>nginx</span><span>Object storage</span><span>Vercel</span><span>Monitoring</span></div></div>
+    <div class="skill-row"><p class="mono skill-cat">Real-Time</p><div class="skill-items"><span>RabbitMQ</span><span>WebSockets</span><span>Socket.IO</span><span>WebRTC</span><span>Media servers</span><span>Call recording</span><span>CRDTs</span></div></div>
   </div>
 </section>
 

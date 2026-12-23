@@ -477,7 +477,7 @@
       ['cmd', 'ls ~/shipped'],
       ['k', 'q-vpn  q-collab  console  asksunnah  communicare'],
       ['cmd', 'echo $STACK'],
-      ['out', 'node · typescript · react · postgres · rust · livekit'],
+      ['out', 'node · typescript · react · postgres · rust · webrtc'],
       ['cmd', 'echo $LOCATION'],
       ['d', 'islamabad, pk (utc+5) — open to new roles']
     ];
