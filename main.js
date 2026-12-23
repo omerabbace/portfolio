@@ -1,6 +1,5 @@
 /* Omer Abbasi — portfolio motion.
-   Motion language borrowed from the claude-animation-skills kit:
-   hairline strokes, one solid white dot, a single accent, GSAP timelines. */
+   Hairline strokes, one solid white dot, a single accent, GSAP timelines. */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
