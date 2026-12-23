@@ -474,11 +474,11 @@
       ['cmd', 'whoami'],
       ['out', 'omer abbasi — full stack engineer'],
       ['cmd', 'cat focus.txt'],
-      ['out', 'backend & distributed systems\nsecure saas · real-time products'],
+      ['out', 'backend & distributed systems\nvpn, pki & identity security'],
       ['cmd', 'ls ~/shipped'],
-      ['k', 'q-collab  q-vpn  rag-assistant  communicare'],
+      ['k', 'q-vpn  q-collab  console  asksunnah  communicare'],
       ['cmd', 'echo $STACK'],
-      ['out', 'node · typescript · react · postgres · rabbitmq · rust'],
+      ['out', 'node · typescript · react · postgres · rust · livekit'],
       ['cmd', 'echo $LOCATION'],
       ['d', 'islamabad, pk (utc+5) — open to new roles']
     ];
@@ -606,29 +606,23 @@
     }).to({}, { duration: 1.3 });
     projLoops.push(auction);
 
-    // 05 gym: weekly attendance bars breathe, the heartbeat line runs
-    const gb = $('#gymBars');
-    for (let i = 0; i < 12; i++) {
-      const r = document.createElementNS(NS, 'rect');
-      r.setAttribute('x', 36 + i * 29); r.setAttribute('width', 16); r.setAttribute('rx', 3);
-      r.setAttribute('y', 210); r.setAttribute('height', 0);
-      if (i === 9) r.classList.add('hi');
-      gb.appendChild(r);
-    }
-    const bars = $$('rect', gb);
-    const ecg = $('#ecg'), el = ecg.getTotalLength();
-    gsap.set(ecg, { strokeDasharray: `120 ${el}`, strokeDashoffset: 120 });
-    const gym = gsap.timeline({ repeat: -1, paused: true });
-    gym.to(ecg, { strokeDashoffset: -el, duration: 2.4, ease: 'none' }, 0);
-    gym.add(() => {
-      bars.forEach((r, i) => {
-        const h = gsap.utils.random(30, i === 9 ? 130 : 110);
-        gsap.to(r, { attr: { y: 210 - h, height: h }, duration: .9, ease: 'power3.out', delay: i * .03 });
-      });
-      const k = $('#gymKpi'), o = { v: +k.textContent || 0 }, to = Math.round(gsap.utils.random(180, 260));
-      gsap.to(o, { v: to, duration: 1, onUpdate: () => { k.textContent = Math.round(o.v); } });
-    }, 0);
-    projLoops.push(gym);
+    // 01 ask: a question types itself, the sourced answer card lands, the grade is checked
+    const askQ = $('#askQ'), askCard = $('#askCard'), askChip = $('#askChip');
+    const qs = ['niyyat ke baare mein kya farmaya?', 'what was said about intentions?'];
+    let qi = 0;
+    const ask = gsap.timeline({ repeat: -1, repeatDelay: .6, paused: true });
+    ask.set(askCard, { opacity: 0, y: 16 }).set(askChip, { opacity: 0, y: 10 })
+       .add(() => {
+         const q = qs[qi++ % qs.length], o = { n: 0 };
+         gsap.to(o, { n: q.length, duration: 1.3, ease: 'none', onUpdate: () => { askQ.textContent = q.slice(0, Math.round(o.n)); } });
+       }, 0)
+       .to(askCard, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.8)' }, 1.6)
+       .fromTo('.ask-ans i', { scaleX: 0 }, { scaleX: 1, duration: .5, stagger: .12, ease: 'power2.out', transformOrigin: '0 50%' }, 1.8)
+       .fromTo('#askGrade', { color: '#9a9ea6' }, { color: '#c8f169', duration: .3 }, 2.5)
+       .to(askChip, { opacity: 1, y: 0, duration: .4, ease: 'back.out(2)' }, 2.6)
+       .to([askCard, askChip], { opacity: 0, y: -10, duration: .4 }, 4.6)
+       .add(() => { askQ.textContent = ''; }, 5);
+    projLoops.push(ask);
   })();
 
   // ---------- contact: badge spins faster with scroll velocity; giant name fills ----------
