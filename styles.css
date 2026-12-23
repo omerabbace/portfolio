@@ -164,6 +164,7 @@ em.serif{color:var(--fg)}
 .chips span{padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:10.5px;color:var(--soft)}
 .product{margin-bottom:56px}
 .product-head{display:flex;align-items:baseline;gap:16px;margin-bottom:16px}
+.product-sub{color:var(--soft);font-size:11px;margin:-6px 0 16px}
 .product-tag{color:var(--accent)}
 .product-head h4{font:700 clamp(24px,2.4vw,32px) 'Inter Tight';letter-spacing:-.02em;display:flex;align-items:baseline;gap:16px}
 .product-link{color:var(--soft);font-size:11px;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .3s}
@@ -418,13 +419,19 @@ html.lenis,html.lenis body{height:auto}
 .bid-list li{display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line)}
 .bid-list li b{color:var(--fg);font-weight:500}
 
-/* vis: gym */
-.vis-gym .gym-grid path{stroke:rgba(241,239,234,.06);stroke-width:1}
-.vis-gym #gymBars rect{fill:rgba(241,239,234,.12)}
-.vis-gym #gymBars rect.hi{fill:var(--accent)}
-.vis-gym .ecg{fill:none;stroke:var(--fg);stroke-width:1.8;stroke-linejoin:round}
-.gym-kpi{position:absolute;right:16px;top:14px;display:flex;flex-direction:column;align-items:flex-end;color:var(--dim);font-size:10px}
-.gym-kpi b{font:800 26px/1 'Inter Tight';color:var(--fg);letter-spacing:-.02em}
+/* vis: ask (AskSunnah) */
+.vis-ask{display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:18px 22px}
+.ask-q{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--fg);font-size:11px;text-transform:none;letter-spacing:0;min-height:40px}
+.ask-lang{padding:3px 6px;border-radius:5px;background:var(--accent);color:var(--accent-ink);font-size:9px;letter-spacing:.08em}
+.ask-caret{width:7px;height:14px;background:var(--fg);animation:blink 1s steps(1) infinite}
+.ask-card{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#16191d;opacity:0}
+.ask-src{display:flex;justify-content:space-between;color:var(--soft);font-size:10px;margin-bottom:10px}
+.ask-ans{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.ask-ans i{display:block;height:6px;border-radius:3px;background:rgba(241,239,234,.16)}
+.ask-ans i.short{width:60%}
+.ask-meta{display:flex;justify-content:space-between;color:var(--dim);font-size:9.5px}
+.ask-grade{color:var(--soft)}
+.vis-ask .vis-chip{left:auto;right:16px;bottom:14px}
 
 /* end card */
 .pcard-end{justify-content:center;align-items:center;gap:22px;background:transparent;border-style:dashed;width:clamp(240px,22vw,340px)}
